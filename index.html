@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTracker - Personalized Fitness &amp; Nutrition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+    
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen active">
+        <div class="welcome-container">
+            <div class="welcome-hero">
+                <h1>🏋️ FitTracker</h1>
+                <p class="hero-subtitle">Your Personal Fitness &amp; Nutrition Companion</p>
+                <button class="btn btn--primary btn--lg" onclick="showRegistration()">Get Started</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Screen -->
+    <div id="registration-screen" class="screen">
+        <div class="container">
+            <div class="registration-form-container">
+                <h2>Create Your Profile</h2>
+                <form id="registration-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="age">Age</label>
+                            <input type="number" id="age" class="form-control" min="13" max="100" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" class="form-control" min="30" max="300" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="height">Height (cm)</label>
+                            <input type="number" id="height" class="form-control" min="100" max="250" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="gender">Gender</label>
+                        <select id="gender" class="form-control" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="activity-level">Activity Level</label>
+                        <select id="activity-level" class="form-control" required>
+                            <option value="">Select Activity Level</option>
+                            <option value="sedentary">Sedentary - Little or no exercise</option>
+                            <option value="lightly_active">Lightly Active - Light exercise 1-3 days/week</option>
+                            <option value="moderately_active">Moderately Active - Moderate exercise 3-5 days/week</option>
+                            <option value="very_active">Very Active - Hard exercise 6-7 days/week</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="fitness-goal">Primary Fitness Goal</label>
+                        <select id="fitness-goal" class="form-control" required>
+                            <option value="">Select Your Goal</option>
+                            <option value="weight_loss">Weight Loss</option>
+                            <option value="muscle_gain">Muscle Gain</option>
+                            <option value="maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="dietary-preference">Dietary Preference</label>
+                        <select id="dietary-preference" class="form-control" required>
+                            <option value="">Select Preference</option>
+                            <option value="omnivore">Omnivore</option>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="vegan">Vegan</option>
+                            <option value="keto">Keto</option>
+                            <option value="paleo">Paleo</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn--primary btn--full-width">Create Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="app-screen" class="screen">
+        <!-- Floating Action Button -->
+        <a href="#" class="fab" onclick="showQuickAction()" title="Quick Action">+</a>
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="nav-brand">
+                <h3>🏋️ FitTracker</h3>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn" data-section="dashboard" onclick="showSection('dashboard')">📊 Dashboard</button>
+                <button class="nav-btn" data-section="workouts" onclick="showSection('workouts')">💪 Workouts</button>
+                <button class="nav-btn" data-section="nutrition" onclick="showSection('nutrition')">🍎 Nutrition</button>
+                <button class="nav-btn" data-section="recommendations" onclick="showSection('recommendations')">🤖 AI Tips</button>
+                <button class="nav-btn" data-section="progress" onclick="showSection('progress')">📈 Progress</button>
+                <button class="nav-btn" data-section="profile" onclick="showSection('profile')">👤 Profile</button>
+            </div>
+            <div class="nav-user-section">
+                <div class="user-info">
+                    <span id="user-welcome" class="user-name">Welcome!</span>
+                </div>
+                <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Theme" id="theme-toggle">
+                    <span class="theme-icon">☀️</span>
+                </button>
+                <button class="logout-btn" onclick="logout()" title="Logout">
+                    <span class="logout-icon">🚪</span>
+                    <span class="logout-text">Logout</span>
+                </button>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="container">
+                    <h2>Dashboard</h2>
+                    <!-- Motivational Quote Banner -->
+                    <div class="dashboard-card full-width" style="margin-bottom: var(--space-24);">
+                        <div id="daily-quote">
+                            <h3 style="text-align: center; margin-bottom: var(--space-16);">💪 Daily Motivation</h3>
+                            <p id="quote-text" style="text-align: center; font-size: var(--font-size-lg); font-style: italic; color: rgba(255, 255, 255, 0.9); margin: 0;">"Your body can do it. It's your mind you need to convince."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3>📊 Today's Summary</h3>
+                            <div class="summary-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Calories Consumed</span>
+                                    <span class="stat-value" id="calories-consumed">0</span>
+                                    <span class="stat-target">/ <span id="calorie-target">2000</span></span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Calories Burned</span>
+                                    <span class="stat-value" id="calories-burned">0</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Workouts</span>
+                                    <span class="stat-value" id="workouts-today">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <h3>⚡ Quick Actions</h3>
+                            <div class="quick-actions">
+                                <button class="btn btn--secondary" onclick="showSection('workouts'); showWorkoutForm()">+ Log Workout</button>
+                                <button class="btn btn--secondary" onclick="showSection('nutrition'); showMealForm()">+ Log Meal</button>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card full-width">
+                            <h3>🔥 Recent Activity</h3>
+                            <div id="recent-activity">
+                                <p class="empty-state">No recent activity. Start logging your workouts and meals!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workouts Section -->
+            <section id="workouts" class="content-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>💪 Workouts</h2>
+                        <button class="btn btn--primary" onclick="showWorkoutForm()">+ Log Workout</button>
+                    </div>
+                    
+                    <div class="workout-content">
+                        <div class="workout-form-container" id="workout-form-container" style="display: none;">
+                            <div class="card">
+                                <div class="card__body">
+                                    <h3>Log New Workout</h3>
+                                    <form id="workout-form">
+                                        <div class="form-group">
+                                            <label class="form-label" for="exercise-type">Exercise</label>
+                                            <select id="exercise-type" class="form-control" required>
+                                                <option value="">Select Exercise</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label" for="duration">Duration (minutes)</label>
+                                                <input type="number" id="duration" class="form-control" min="1" max="300" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label" for="intensity">Intensity</label>
+                                                <select id="intensity" class="form-control" required>
+                                                    <option value="">Select Intensity</option>
+                                                    <option value="low">Low</option>
+                                                    <option value="moderate">Moderate</option>
+                                                    <option value="high">High</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-actions">
+                                            <button type="button" class="btn btn--outline" onclick="hideWorkoutForm()">Cancel</button>
+                                            <button type="submit" class="btn btn--primary">Log Workout</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="workout-list">
+                            <h3>💪 Today's Workouts</h3>
+                            <div id="workout-list">
+                                <p class="empty-state">No workouts logged today.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Nutrition Section -->
+            <section id="nutrition" class="content-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>🍎 Nutrition</h2>
+                        <button class="btn btn--primary" onclick="showMealForm()">+ Log Meal</button>
+                    </div>
+                    
+                    <div class="nutrition-content">
+                        <div class="meal-form-container" id="meal-form-container" style="display: none;">
+                            <div class="card">
+                                <div class="card__body">
+                                    <h3>Log New Meal</h3>
+                                    <form id="meal-form">
+                                        <div class="form-group">
+                                            <label class="form-label" for="meal-type">Meal Type</label>
+                                            <select id="meal-type" class="form-control" required>
+                                                <option value="">Select Meal Type</option>
+                                                <option value="breakfast">Breakfast</option>
+                                                <option value="lunch">Lunch</option>
+                                                <option value="dinner">Dinner</option>
+                                                <option value="snack">Snack</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label" for="food-item">Food Item</label>
+                                                <select id="food-item" class="form-control" required>
+                                                    <option value="">Select Food</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label" for="portion">Portion (grams)</label>
+                                                <input type="number" id="portion" class="form-control" min="1" max="1000" value="100" required>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="nutrition-preview" id="nutrition-preview" style="display: none;">
+                                            <h4>Nutrition Preview</h4>
+                                            <div class="macro-breakdown">
+                                                <span>Calories: <strong id="preview-calories">0</strong></span>
+                                                <span>Protein: <strong id="preview-protein">0g</strong></span>
+                                                <span>Carbs: <strong id="preview-carbs">0g</strong></span>
+                                                <span>Fat: <strong id="preview-fat">0g</strong></span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-actions">
+                                            <button type="button" class="btn btn--outline" onclick="hideMealForm()">Cancel</button>
+                                            <button type="submit" class="btn btn--primary">Log Meal</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="nutrition-summary">
+                            <div class="card">
+                                <div class="card__body">
+                                    <h3>🍽️ Today's Nutrition</h3>
+                                    <div class="macro-progress">
+                                        <div class="macro-item">
+                                            <span class="macro-label">Calories</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" id="calories-progress" style="width: 0%"></div>
+                                            </div>
+                                            <span class="macro-values"><span id="current-calories">0</span> / <span id="target-calories">2000</span></span>
+                                        </div>
+                                        <div class="macro-item">
+                                            <span class="macro-label">Protein</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" id="protein-progress" style="width: 0%"></div>
+                                            </div>
+                                            <span class="macro-values"><span id="current-protein">0g</span> / <span id="target-protein">150g</span></span>
+                                        </div>
+                                        <div class="macro-item">
+                                            <span class="macro-label">Carbs</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" id="carbs-progress" style="width: 0%"></div>
+                                            </div>
+                                            <span class="macro-values"><span id="current-carbs">0g</span> / <span id="target-carbs">250g</span></span>
+                                        </div>
+                                        <div class="macro-item">
+                                            <span class="macro-label">Fat</span>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" id="fat-progress" style="width: 0%"></div>
+                                            </div>
+                                            <span class="macro-values"><span id="current-fat">0g</span> / <span id="target-fat">65g</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="meal-list">
+                            <h3>🍽️ Today's Meals</h3>
+                            <div id="meal-list">
+                                <p class="empty-state">No meals logged today.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommendations Section -->
+            <section id="recommendations" class="content-section">
+                <div class="container">
+                    <h2>🤖 AI Recommendations</h2>
+                    <div class="recommendations-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>🏃 Workout Suggestions</h3>
+                                <div id="workout-recommendations">
+                                    <p class="empty-state">Complete your profile to get personalized recommendations!</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>🥗 Nutrition Tips</h3>
+                                <div id="nutrition-recommendations">
+                                    <p class="empty-state">Log some meals to get personalized nutrition advice!</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card full-width">
+                            <div class="card__body">
+                                <h3>💡 Today's Motivation</h3>
+                                <div id="motivation-message">
+                                    <p>"The groundwork for all happiness is good health." - Leigh Hunt</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section id="progress" class="content-section">
+                <div class="container">
+                    <h2>📈 Progress</h2>
+                    <div class="progress-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>📊 Weekly Calorie Intake</h3>
+                                <div class="chart-container">
+                                    <canvas id="calories-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>💪 Workout Frequency</h3>
+                                <div class="chart-container">
+                                    <canvas id="workout-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card full-width">
+                            <div class="card__body">
+                                <h3>🥗 Macronutrient Distribution</h3>
+                                <div class="chart-container">
+                                    <canvas id="macro-chart"></canvas>
+                                </div>
+                                <div class="export-section">
+                                    <button class="btn btn--outline" onclick="exportProgress()">📁 Export Progress Report</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="content-section">
+                <div class="container">
+                    <h2>👤 Profile Settings</h2>
+                    <div class="profile-content">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>👤 Personal Information</h3>
+                                <div id="profile-info">
+                                    <p class="empty-state">Profile information will appear here.</p>
+                                </div>
+                                <button class="btn btn--outline" onclick="editProfile()">Edit Profile</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>🎯 Goals &amp; Targets</h3>
+                                <div id="goals-info">
+                                    <p class="empty-state">Goals information will appear here.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
